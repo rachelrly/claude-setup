@@ -125,7 +125,7 @@ def git_state(cwd):
 
 
 def describe(pr):
-    return (f"#{pr['number']} on branch {pr['headRefName']}, {pr['state']}{' draft' if pr['isDraft'] else ''}, "
+    return (f"#{pr['number']} {pr['title']!r} on branch {pr['headRefName']}, {pr['state']}{' draft' if pr['isDraft'] else ''}, "
             f"review: {pr['reviewDecision'] or 'none'}, mergeable: {pr['mergeable']}, {pr['url']}")
 
 

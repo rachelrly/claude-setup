@@ -24,24 +24,24 @@ PROJECT: my-app
 INFO: 9 PRs open, 2 in draft
 INFO: 1 agent working on this project
 
-FEATURE: Add a dark mode
+FEATURE: #75 Add a dark mode
 RUNNING: Running, started 14m ago in my-app-60
 BRANCH: dark-mode
 PR: https://github.com/owner/repo/pull/75
 
-FEATURE: Search notes by title
+FEATURE: #74 Search notes by title
 DONE: Ready for review, finished 2m ago
 BRANCH: add-search
 PR: https://github.com/owner/repo/pull/74
 
-FEATURE: Export notes as PDF
+FEATURE: #61 Export notes as PDF
 UNSURE: Needs work, merge conflicts with main
 BRANCH: pdf-export
 PR: https://github.com/owner/repo/pull/61
 
 Rules for the lines:
 - Each label is hidden on screen. Write them exactly as above, in this order: FEATURE, status, BRANCH, PR.
-- FEATURE is the work in a few words, in sentence case, from the feature in the data or the pull request title.
+- FEATURE is the pull request number and its title exactly as written, like #75 Add a dark mode. Every item with a pull request starts with its number. With no pull request, it is the feature in the data, in a few words, in sentence case, with no number.
 - BRANCH is the branch exactly as written.
 - One status line, starting with its state: RUNNING: Running, DONE: Ready for review, UNSURE: Needs work, or FAILED: Stopped. Then a comma, which ends the colored part, and a few words: when it started or finished, the session name for running items, and for Needs work or Stopped, what is wrong.
 - PR is the pull request link. Leave the line out when there is none.

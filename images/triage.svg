@@ -4,15 +4,15 @@
     <text x="20" y="32"><tspan fill="#5fd7ff" font-weight="bold">my-app</tspan></text>
     <text x="20" y="52"><tspan fill="#e6e6e6">9 PRs open, 2 in draft</tspan></text>
     <text x="20" y="72"><tspan fill="#e6e6e6">1 agent working on this project</tspan></text>
-    <text x="20" y="112"><tspan fill="#af87ff" font-weight="bold">Add a dark mode</tspan></text>
+    <text x="20" y="112"><tspan fill="#af87ff" font-weight="bold">#75 Add a dark mode</tspan></text>
     <text x="20" y="132"><tspan fill="#ff9f43" font-weight="bold">Running</tspan><tspan fill="#e6e6e6">, started 14m ago in my-app-60</tspan></text>
     <text x="20" y="152"><tspan fill="#e6e6e6">dark-mode</tspan></text>
     <text x="20" y="172"><tspan fill="#e6e6e6">https://github.com/owner/repo/pull/75</tspan></text>
-    <text x="20" y="212"><tspan fill="#af87ff" font-weight="bold">Search notes by title</tspan></text>
+    <text x="20" y="212"><tspan fill="#af87ff" font-weight="bold">#74 Search notes by title</tspan></text>
     <text x="20" y="232"><tspan fill="#a6f4c5" font-weight="bold">Ready for review</tspan><tspan fill="#e6e6e6">, finished 2m ago</tspan></text>
     <text x="20" y="252"><tspan fill="#e6e6e6">add-search</tspan></text>
     <text x="20" y="272"><tspan fill="#e6e6e6">https://github.com/owner/repo/pull/74</tspan></text>
-    <text x="20" y="312"><tspan fill="#af87ff" font-weight="bold">Export notes as PDF</tspan></text>
+    <text x="20" y="312"><tspan fill="#af87ff" font-weight="bold">#61 Export notes as PDF</tspan></text>
     <text x="20" y="332"><tspan fill="#ffef85" font-weight="bold">Needs work</tspan><tspan fill="#e6e6e6">, merge conflicts with main</tspan></text>
     <text x="20" y="352"><tspan fill="#e6e6e6">pdf-export</tspan></text>
     <text x="20" y="372"><tspan fill="#e6e6e6">https://github.com/owner/repo/pull/61</tspan></text>
