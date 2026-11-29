@@ -1,0 +1,8 @@
+{
+  "name": "claude-setup",
+  "owner": { "name": "rachelrly" },
+  "plugins": [
+    { "name": "reply-text-colors", "source": "./plugins/reply-text-colors" },
+    { "name": "triage", "source": "./plugins/triage" }
+  ]
+}

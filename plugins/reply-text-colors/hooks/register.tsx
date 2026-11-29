@@ -1,0 +1,81 @@
+import type { Register, RenderChildren } from 'claude-code'
+
+const COLORS: [RegExp, string][] = [
+  [/^DONE:/, '#a6f4c5'],
+  [/^FAILED:/, '#ff6b80'],
+  [/^UNSURE:/, '#ffef85'],
+  [/^PR:/, '#4782c8'],
+  [/^BRANCH:/, '#b1b9f9'],
+  [/^FEATURE:/, '#af87ff'],
+  [/^NEEDS YOUR ATTENTION\b/, '#ffc107'],
+  // Used by /triage.
+  [/^PROJECT:/, '#5fd7ff'],
+  [/^INFO:/, '#9e9e9e'],
+  [/^RUNNING:/, '#ff9f43'],
+]
+
+const colorOf = (line: string) => COLORS.find(([re]) => re.test(line.trim()))?.[1]
+const LABEL = /^[A-Z]+:\s*/
+
+export const register: Register = on => {
+  on('ui.render', { component: 'AssistantMessage' }, async ($, e, next) => {
+    if (e.props.isSummary) return next(e)
+
+    const lines = e.props.text.split('\n')
+    const first = lines.findIndex(l => colorOf(l))
+    if (first === -1) return next(e)
+
+    // A /triage dashboard shows its lines without labels, with a gap only before each project and each item.
+    // Only the project, the feature and the state at the start of a status line are colored there.
+    const triage = lines.some(l => /^PROJECT:/.test(l.trim()))
+    const { Box, Text, Markdown } = $.ui.resolve(e)
+    const parts: RenderChildren[] = []
+
+    const head = lines.slice(0, first).join('\n')
+    // Hand the opening text back to the engine so the reply keeps its bullet.
+    if (head.trim()) parts.push(await next({ ...e, props: { ...e.props, text: head } }))
+
+    let chunk: string[] = []
+    const flush = () => {
+      const text = chunk.join('\n')
+      if (text.trim()) parts.push(<Markdown key={`md${parts.length}`} text={text} />)
+      chunk = []
+    }
+    for (const line of lines.slice(first)) {
+      const color = colorOf(line)
+      if (!color) {
+        chunk.push(line)
+        continue
+      }
+      flush()
+      // Markdown drops blank lines between blocks, so space each colored line ourselves.
+      const gap = triage ? /^(PROJECT|FEATURE):/.test(line.trim()) : !/^FEATURE:/.test(line.trim())
+      if (parts.length && gap) parts.push(<Text key={`sp${parts.length}`}> </Text>)
+      if (triage && /^(INFO|BRANCH|PR):/.test(line.trim())) {
+        parts.push(<Text key={`hl${parts.length}`}>{line.trim().replace(LABEL, '')}</Text>)
+        continue
+      }
+      if (triage && /^(DONE|UNSURE|FAILED|RUNNING):/.test(line.trim())) {
+        const [state, ...rest] = line.trim().replace(LABEL, '').split(', ')
+        parts.push(
+          <Text key={`hl${parts.length}`}>
+            <Text color={color} weight="bold">
+              {state}
+            </Text>
+            {rest.length ? `, ${rest.join(', ')}` : ''}
+          </Text>,
+        )
+        continue
+      }
+      parts.push(
+        <Text key={`hl${parts.length}`} color={color} weight="bold">
+          {triage ? line.trim().replace(LABEL, '') : line.trim()}
+        </Text>,
+      )
+    }
+    flush()
+
+    return <Box flexDirection="column">{parts}</Box>
+  })
+
+}

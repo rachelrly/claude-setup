@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="136" viewBox="0 0 640 136" role="img" aria-label="The three outcome lines">
+  <rect width="640" height="136" rx="8" fill="#1e1e1e"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" xml:space="preserve">
+    <text x="20" y="32"><tspan fill="#a6f4c5" font-weight="bold">DONE: Finished and checked</tspan></text>
+    <text x="20" y="72"><tspan fill="#ffef85" font-weight="bold">UNSURE: Not seen on screen yet</tspan></text>
+    <text x="20" y="112"><tspan fill="#ff6b80" font-weight="bold">FAILED: Two tests broke</tspan></text>
+  </g>
+</svg>
