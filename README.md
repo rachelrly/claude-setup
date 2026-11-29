@@ -41,5 +41,3 @@ claude plugin install triage --marketplace rachelrly/claude-setup
 ```
 
 `/triage` needs `python3`, and `gh` signed in to show pull request states.
-
-The repo is private, so the machine needs a GitHub credential first (`gh auth login`, then `gh auth setup-git`).
