@@ -27,6 +27,12 @@ PR descriptions: follow the pr-description skill, and keep them current after ev
 
 In every project, never deploy from anything but `main`. Deploy only from a clean checkout of the latest `origin/main`, never from a branch, a PR or uncommitted changes. If a fix is needed to deploy, it goes through a PR, gets merged, then main is deployed.
 
+# Docker
+
+Start the name of every Docker volume or container you create with the project name, even temporary ones and Supabase test copies.
+
+When you finish, stop any Docker containers you started unless I or another session still need them.
+
 # Coding
 
 * Prefer the simplest solution that correctly solves the problem.
