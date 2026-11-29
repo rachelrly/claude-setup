@@ -31,7 +31,7 @@ In every project, never deploy from anything but `main`. Deploy only from a clea
 
 Start the name of every Docker volume or container you create with the project name, even temporary ones and Supabase test copies.
 
-When you finish, stop everything you started in Docker (`supabase stop` for Supabase). Leave it only if I still need it to test or another session is using it, and tell me it is running.
+When you finish, stop any Docker containers you started unless I or another session still need them.
 
 # Coding
 
