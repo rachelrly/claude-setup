@@ -41,8 +41,19 @@ When you finish, stop any Docker containers you started unless I or another sess
 * Do not refactor unrelated code.
 * Do not add speculative abstractions or configurability.
 * Verify changes before claiming they work.
-* Anything written only to check your own work (fake replies, stubs, test scripts, debug logs, test-only branches) stays out of the repo and out of PRs. Before committing, read the full diff and remove any line that only a check needed.
+* Anything written only to check your own work (fake replies, stubs, test scripts, debug logs, test-only branches) stays out of the repo and out of PRs. Before committing, read the full diff and remove any line that only a check needed. A test that would catch the bug coming back is not one of these: commit it.
 * If something is uncertain, say so rather than guessing.
+
+# Tests
+
+* A change in behavior includes a test in the same PR. A bug fix includes a test that reproduces the bug. Docs, wording, styling and config need none. If the project has no tests set up, ask before adding a test framework.
+* Before adding a test, name the bug that would make it fail. If you can't, don't add it. A few tests that each guard a real risk beat many shallow ones.
+* Prove each new test: break the code it covers, run it, and see its assertion fail. Then restore the code and see it pass. A failed import or a crash in setup proves nothing. If it passes while the code is broken, rewrite it.
+* Take the expected value from what I asked for, never from what the code returned.
+* Test what a user or caller can see: the page, the response, the saved row. A refactor that changes none of those should break no test.
+* Cover the case most likely to go wrong, not only the one that works: empty, failed, too long, out of order, the wrong user.
+* Fake only what is outside the project, such as a model API, network or clock. Never fake the code being tested.
+* Never delete, skip or loosen a test to make it pass. If what it checks changed on purpose, update it and tell me which test and why.
 
 # Authentication
 
