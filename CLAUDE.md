@@ -29,8 +29,7 @@ In every project, never deploy from anything but `main`. Deploy only from a clea
 
 # Docker
 
-* Only use the current project's Docker volumes and containers. Never start, use, stop or delete another project's.
-* Every Docker volume and container you create starts with the project name, including temporary ones: `<project>-auth-test`, never `auth-test`. Supabase builds its names from `project_id`, so there `project_id` starts with the project name.
+Start the name of every Docker volume or container you create with the project name, even temporary ones. For Supabase, start `project_id` with it.
 
 # Coding
 
