@@ -1,6 +1,6 @@
 ---
 description: Show what is running and what is ready for review in every project touched in the last 48 hours
-allowed-tools: Bash(python3:*)
+allowed-tools: Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/triage-data.py" *)
 model: sonnet
 ---
 
