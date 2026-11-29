@@ -27,6 +27,11 @@ PR descriptions: follow the pr-description skill, and keep them current after ev
 
 In every project, never deploy from anything but `main`. Deploy only from a clean checkout of the latest `origin/main`, never from a branch, a PR or uncommitted changes. If a fix is needed to deploy, it goes through a PR, gets merged, then main is deployed.
 
+# Docker
+
+* Only use the current project's Docker volumes and containers. Never start, use, stop or delete another project's.
+* Every Docker volume and container you create starts with the project name, including temporary ones: `<project>-auth-test`, never `auth-test`. Supabase builds its names from `project_id`, so there `project_id` starts with the project name.
+
 # Coding
 
 * Prefer the simplest solution that correctly solves the problem.
