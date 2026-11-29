@@ -41,8 +41,15 @@ When you finish, stop any Docker containers you started unless I or another sess
 * Do not refactor unrelated code.
 * Do not add speculative abstractions or configurability.
 * Verify changes before claiming they work.
-* Anything written only to check your own work (fake replies, stubs, test scripts, debug logs, test-only branches) stays out of the repo and out of PRs. Before committing, read the full diff and remove any line that only a check needed.
+* Anything written only to check your own work (fake replies, stubs, test scripts, debug logs, test-only branches) stays out of the repo and out of PRs. Before committing, read the full diff and remove any line that only a check needed. A test that would catch the bug coming back is not one of these: commit it.
 * If something is uncertain, say so rather than guessing.
+
+# Tests
+
+* A change in behavior includes a test in the same PR. Docs, wording, styling and config need none. If the project has no tests set up, ask before adding a framework.
+* Prove each new test: break the code it covers, see its assertion fail, then restore the code and see it pass. If it passes while the code is broken, rewrite it.
+* Test what a user or caller can see. Take the expected value from what I asked for, not from what the code returned. Fake only what is outside the project.
+* Never delete, skip or loosen a test to make it pass. If what it checks changed on purpose, update it and tell me.
 
 # Authentication
 
