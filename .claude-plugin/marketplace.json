@@ -3,6 +3,7 @@
   "owner": { "name": "rachelrly" },
   "plugins": [
     { "name": "reply-text-colors", "source": "./plugins/reply-text-colors" },
-    { "name": "triage", "source": "./plugins/triage" }
+    { "name": "triage", "source": "./plugins/triage" },
+    { "name": "minimal-credit-mode", "source": "./plugins/minimal-credit-mode" }
   ]
 }

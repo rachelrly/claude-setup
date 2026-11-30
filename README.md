@@ -9,6 +9,7 @@ Personal Claude Code setup.
 | `output-styles/reply-formatting.md` | `~/.claude/output-styles/` | Reply layout: answer first, then the branch, feature, outcome and "needs your attention" footer |
 | `plugins/reply-text-colors` | installed as a plugin | Text colors for the footer labels |
 | `plugins/triage` | installed as a plugin | `/triage`: what is running and what is ready for review in every project touched in the last 48 hours, most recent project last |
+| `plugins/minimal-credit-mode` | installed as a plugin | Near the usage limit, Claude skips token-heavy extras and tells you what to check by hand. `/minimal-credit-mode on`, `off` or `auto` |
 
 ## What it looks like
 
@@ -31,6 +32,7 @@ At the prompt of a terminal session:
 ```
 /plugin install reply-text-colors --marketplace rachelrly/claude-setup
 /plugin install triage --marketplace rachelrly/claude-setup
+/plugin install minimal-credit-mode --marketplace rachelrly/claude-setup
 ```
 
 From a shell:
@@ -38,6 +40,7 @@ From a shell:
 ```
 claude plugin install reply-text-colors --marketplace rachelrly/claude-setup
 claude plugin install triage --marketplace rachelrly/claude-setup
+claude plugin install minimal-credit-mode --marketplace rachelrly/claude-setup
 ```
 
 `/triage` needs `python3`, and `gh` signed in to show pull request states.
