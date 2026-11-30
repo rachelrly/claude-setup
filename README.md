@@ -7,6 +7,7 @@ Personal Claude Code setup.
 | `CLAUDE.md` | `~/.claude/CLAUDE.md` | Working rules for every project |
 | `skills/pr-description` | `~/.claude/skills/` | Short pull request descriptions: what changed, plus only what needs a person |
 | `output-styles/reply-formatting.md` | `~/.claude/output-styles/` | Reply layout: answer first, then the branch, feature, outcome and "needs your attention" footer |
+| `settings.json` | merged into `~/.claude/settings.json` | Asks you before Claude starts any sub-agent |
 | `plugins/reply-text-colors` | installed as a plugin | Text colors for the footer labels |
 | `plugins/triage` | installed as a plugin | `/triage`: what is running and what is ready for review in every project touched in the last 48 hours, most recent project last |
 
