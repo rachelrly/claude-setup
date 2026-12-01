@@ -7,6 +7,8 @@ const COLORS: [RegExp, string][] = [
   [/^PR:/, '#4782c8'],
   [/^BRANCH:/, '#b1b9f9'],
   [/^FEATURE:/, '#af87ff'],
+  [/^QUESTION:/, '#f5b5ea'],
+  [/^ANSWER:/, '#ff5fe0'],
   [/^NEEDS YOUR ATTENTION\b/, '#ffc107'],
   // Used by /triage.
   [/^PROJECT:/, '#5fd7ff'],
@@ -57,7 +59,7 @@ export const register: Register = on => {
       }
       flush()
       // Markdown drops blank lines between blocks, so space each colored line ourselves.
-      const gap = triage ? /^(PROJECT|FEATURE):/.test(line.trim()) : !/^FEATURE:/.test(line.trim())
+      const gap = triage ? /^(PROJECT|FEATURE):/.test(line.trim()) : !/^(FEATURE|ANSWER):/.test(line.trim())
       if (parts.length && gap) parts.push(<Text key={`sp${parts.length}`}> </Text>)
       if (triage && /^(INFO|BRANCH|PR):/.test(line.trim())) {
         parts.push(<Text key={`hl${parts.length}`}>{line.trim().replace(LABEL, '')}</Text>)

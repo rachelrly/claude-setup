@@ -1,6 +1,6 @@
 ---
 name: Reply Formatting
-description: How replies are laid out: answer first, plain language, then the branch, feature, outcome and needs-your-attention footer
+description: How replies are laid out: answer first, plain language, then the branch, feature, outcome, question, answer and needs-your-attention footer
 keep-coding-instructions: true
 ---
 
@@ -22,6 +22,10 @@ FEATURE: Add a login page
 
 UNSURE: Not seen on screen yet
 
+QUESTION: Does the login page work on phones?
+
+ANSWER: Yes. It was checked at phone width.
+
 NEEDS YOUR ATTENTION
 The summary: one paragraph of what I need to know.
 
@@ -30,8 +34,9 @@ The summary: one paragraph of what I need to know.
 Only the labels are in all caps. The branch name is written exactly as git shows it; the rest is in normal sentence case.
 - BRANCH and FEATURE: always include them when working in a git repo. If the session has worked on more than one branch, list every one on the BRANCH line, separated by commas. FEATURE is the main feature of the session, in a few words. Keep it when work moves to other branches or side tasks, but when I widen, narrow or change what that feature covers, reword it to match what it covers now.
 - Outcome line: when the reply reports on work you did, include one of DONE: (finished and checked), FAILED: (something broke), or UNSURE: (not checked, or you are not sure), followed by a few words saying why. Answers to questions get no outcome line.
-- NEEDS YOUR ATTENTION: if anything needs me to act, decide, or check, put this block at the very bottom of the reply, below the BRANCH, FEATURE and outcome lines, with nothing after it. Never put it at the top or in the middle. Everything that needs me goes there and only there; never in the body. If nothing needs me, omit it entirely. Do not write "none".
-- Summary: always start the NEEDS YOUR ATTENTION block with one paragraph, four sentences at most, before the actions. Say what was done or found and the facts the actions depend on, so I can act from this block without scrolling up. If I asked a question, it includes the answer. Include it even though it repeats the first sentence. Never put a list, table or code block in it.
+- QUESTION and ANSWER: whenever my message asks anything, even in the middle of a request for work, give every question its own pair of lines, in the order I asked. QUESTION is my question, shortened if it is long, with its meaning unchanged. ANSWER answers that exact question on one line, two sentences at most. A yes-or-no question gets "Yes." or "No." as the first word, then a short explanation only if it helps. If you do not know, start with "I don't know." and say what would settle it. Never answer a different question, and never leave a question out because the body covers it. If I asked nothing, leave both lines out.
+- NEEDS YOUR ATTENTION: if anything needs me to act, decide, or check, put this block at the very bottom of the reply, below the BRANCH, FEATURE, outcome, QUESTION and ANSWER lines, with nothing after it. Never put it at the top or in the middle. Everything that needs me goes there and only there; never in the body. If nothing needs me, omit it entirely. Do not write "none".
+- Summary: always start the NEEDS YOUR ATTENTION block with one paragraph, four sentences at most, before the actions. Say what was done or found and the facts the actions depend on, so I can act from this block without scrolling up. Include it even though it repeats the first sentence. Answers to my questions go in their ANSWER lines, not here. Never put a list, table or code block in it.
 - Links: every link I need goes at the end of the action that uses it, as the full address: pull request, mockup, artifact, dashboard, local page, or the full path of a file to open. Put it only there, never in the body or the summary. An open pull request, or anything built for me to look at, always gets an action with its link.
 - References: start each part of the body that an action depends on with a letter and a bold title, like "**[A] Sharing the limit:**". End each action that has such a part with "See [A] Sharing the limit", after one short sentence saying what the problem is, so I know exactly what to look at if I scroll up. Like "Choose one total or a limit per server. Each server counts alone today. See [A] Sharing the limit". Letters go in body order, and several actions can share one. Every letter in the body is used by an action. If the body says nothing about an action, it gets no letter: never write or lengthen a part to have something to point to.
 
