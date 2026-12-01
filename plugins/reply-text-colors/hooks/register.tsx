@@ -17,13 +17,21 @@ const COLORS: [RegExp, string][] = [
 const colorOf = (line: string) => COLORS.find(([re]) => re.test(line.trim()))?.[1]
 const LABEL = /^[A-Z]+:\s*/
 
+// Only stores images for pull requests, so it is never a branch the session worked on.
+const HIDDEN_BRANCH = 'pr-screenshots'
+const hideBranch = (line: string) => {
+  if (!/^\s*BRANCH:/.test(line) || !line.includes(HIDDEN_BRANCH)) return line
+  const names = line.trim().replace(LABEL, '').split(',').map(n => n.trim()).filter(n => n !== HIDDEN_BRANCH)
+  return names.length ? `BRANCH: ${names.join(', ')}` : ''
+}
+
 export const register: Register = on => {
   on('ui.render', { component: 'AssistantMessage' }, async ($, e, next) => {
     if (e.props.isSummary) return next(e)
 
-    const lines = e.props.text.split('\n')
+    const lines = e.props.text.split('\n').map(hideBranch)
     const first = lines.findIndex(l => colorOf(l))
-    if (first === -1) return next(e)
+    if (first === -1) return next({ ...e, props: { ...e.props, text: lines.join('\n') } })
 
     // A /triage dashboard shows its lines without labels, with a gap only before each project and each item.
     // Only the project, the feature and the state at the start of a status line are colored there.
