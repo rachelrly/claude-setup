@@ -19,7 +19,7 @@ Personal Claude Code setup.
 
 A reply, with `reply-text-colors` and the Reply Formatting output style:
 
-![A reply with the PR line in blue, the branch and feature in purples, the outcome in green and the attention block in yellow](images/reply-footer.svg)
+![A reply with the branch and feature in purples, the outcome in green and the attention block in yellow](images/reply-footer.svg)
 
 The outcome line changes color with the result:
 

@@ -2,11 +2,11 @@
   <rect width="640" height="256" rx="8" fill="#1e1e1e"/>
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" xml:space="preserve">
     <text x="20" y="32"><tspan fill="#e6e6e6">⏺ The login page is built and sends people to their notes.</tspan></text>
-    <text x="20" y="72"><tspan fill="#4782c8" font-weight="bold">PR: https://github.com/owner/repo/pull/76</tspan></text>
-    <text x="20" y="112"><tspan fill="#b1b9f9" font-weight="bold">BRANCH: add-login-page</tspan></text>
-    <text x="20" y="132"><tspan fill="#af87ff" font-weight="bold">FEATURE: Add a login page</tspan></text>
-    <text x="20" y="172"><tspan fill="#a6f4c5" font-weight="bold">DONE: Checked on screen and tests pass</tspan></text>
-    <text x="20" y="212"><tspan fill="#ffc107" font-weight="bold">NEEDS YOUR ATTENTION</tspan></text>
-    <text x="20" y="232"><tspan fill="#e6e6e6">1. Review and merge the PR.</tspan></text>
+    <text x="20" y="72"><tspan fill="#b1b9f9" font-weight="bold">BRANCH: add-login-page</tspan></text>
+    <text x="20" y="92"><tspan fill="#af87ff" font-weight="bold">FEATURE: Add a login page</tspan></text>
+    <text x="20" y="132"><tspan fill="#a6f4c5" font-weight="bold">DONE: Checked on screen and tests pass</tspan></text>
+    <text x="20" y="172"><tspan fill="#ffc107" font-weight="bold">NEEDS YOUR ATTENTION</tspan></text>
+    <text x="20" y="192"><tspan fill="#e6e6e6">The login page is done and checked. Merging makes it live.</tspan></text>
+    <text x="20" y="232"><tspan fill="#e6e6e6">1. Review and merge the PR. https://github.com/owner/repo/pull/76</tspan></text>
   </g>
 </svg>
