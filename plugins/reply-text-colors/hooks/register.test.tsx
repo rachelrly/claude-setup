@@ -38,3 +38,14 @@ test('pr-screenshots stays hidden when the reply has no other label', async ($, 
   expect((await ui.find({ type: 'Text', text: /Done/ }))?.text).not.toMatch(/pr-screenshots/)
   await ui.unmount()
 })
+
+test('the question and answer are colored, each on its own line', async ($, on) => {
+  const ui = await draw($, on, 'It works.\n\nQUESTION: Does it work?\n\nANSWER: Yes. It was checked.')
+  const question = await ui.find({ type: 'Text', text: /^QUESTION/ })
+  const answer = await ui.find({ type: 'Text', text: /^ANSWER/ })
+  expect(question?.text).toBe('QUESTION: Does it work?')
+  expect(answer?.text).toBe('ANSWER: Yes. It was checked.')
+  expect(question?.props.color).toBe('#f5b5ea')
+  expect(answer?.props.color).toBe('#ff5fe0')
+  await ui.unmount()
+})
