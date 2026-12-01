@@ -49,3 +49,32 @@ test('the question and answer are colored, each on its own line', async ($, on) 
   expect(answer?.props.color).toBe('#ff5fe0')
   await ui.unmount()
 })
+
+test('a blank row comes before each action item', async ($, on) => {
+  const ui = await draw(
+    $,
+    on,
+    'Done.\n\nFEATURE: Add login\n\nNEEDS YOUR ATTENTION\nThe page is ready.\n\n1. Open it. See [A] Page\n2. Pick a color.\n\n3. Merge it.',
+  )
+  const rows = (await ui.findAll({})).filter((row: any) => row.type !== 'Box')
+  expect(rows.map((row: any) => row.text.trim())).toEqual([
+    'Done.',
+    'FEATURE: Add login',
+    '',
+    'NEEDS YOUR ATTENTION',
+    'The page is ready.',
+    '',
+    '1. Open it. See [A] Page',
+    '',
+    '2. Pick a color.',
+    '',
+    '3. Merge it.',
+  ])
+  await ui.unmount()
+})
+
+test('a numbered list outside the attention block stays one list', async ($, on) => {
+  const ui = await draw($, on, 'Done.\n\nFEATURE: Add login\n\n1. One\n2. Two')
+  expect((await ui.find({ type: 'Markdown', text: /One/ }))?.text).toMatch(/1\. One\n2\. Two/)
+  await ui.unmount()
+})
