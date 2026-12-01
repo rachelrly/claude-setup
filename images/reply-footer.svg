@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="316" viewBox="0 0 640 316" role="img" aria-label="Example reply with a colored footer">
-  <rect width="640" height="316" rx="8" fill="#1e1e1e"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="356" viewBox="0 0 640 356" role="img" aria-label="Example reply with a colored footer">
+  <rect width="640" height="356" rx="8" fill="#1e1e1e"/>
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" xml:space="preserve">
     <text x="20" y="32"><tspan fill="#e6e6e6">⏺ The login page is built and sends people to their notes.</tspan></text>
     <text x="20" y="72"><tspan fill="#b1b9f9" font-weight="bold">BRANCH: add-login-page</tspan></text>
@@ -10,5 +10,6 @@
     <text x="20" y="232"><tspan fill="#ffc107" font-weight="bold">NEEDS YOUR ATTENTION</tspan></text>
     <text x="20" y="252"><tspan fill="#e6e6e6">The login page is done and checked. Merging makes it live.</tspan></text>
     <text x="20" y="292"><tspan fill="#e6e6e6">1. Review and merge the PR. https://github.com/owner/repo/pull/76</tspan></text>
+    <text x="20" y="332"><tspan fill="#e6e6e6">2. Open the login page. http://localhost:3000/login</tspan></text>
   </g>
 </svg>
