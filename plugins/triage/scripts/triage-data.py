@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 
 HOURS = 48
 MAX_BRANCHES = 8
+HIDDEN_BRANCH = "pr-screenshots"  # only stores images for pull requests
 HOME = os.path.expanduser("~/.claude")
 PR_REF = re.compile(r"(?:/pull/|PR #|PRs? #|, #| and #)(\d+)")
 FOOTER = re.compile(r"^(BRANCH|FEATURE|PR|DONE|FAILED|UNSURE):|^NEEDS YOUR ATTENTION", re.M)
@@ -70,7 +71,7 @@ def read_session(path):
                 continue
             s["cwd"] = d.get("cwd") or s["cwd"]
             b = d.get("gitBranch")
-            if b and b != "HEAD" and b not in s["branches"]:
+            if b and b not in ("HEAD", HIDDEN_BRANCH) and b not in s["branches"]:
                 s["branches"].append(b)
             if d.get("timestamp"):
                 s["last"] = datetime.fromisoformat(d["timestamp"].replace("Z", "+00:00"))
@@ -91,8 +92,9 @@ def read_session(path):
 def footer_labels(text):
     """BRANCH and FEATURE from a reply's footer. The checked-out branch is often not the one the session worked on."""
     found = dict(LABEL.findall(text or ""))
-    branch = found.get("BRANCH", "").split(",")[0].strip()
-    return branch or None, found.get("FEATURE", "").strip() or None
+    names = [n.strip() for n in found.get("BRANCH", "").split(",")]
+    branch = next((n for n in names if n and n != HIDDEN_BRANCH), None)
+    return branch, found.get("FEATURE", "").strip() or None
 
 
 def trim_reply(text):
