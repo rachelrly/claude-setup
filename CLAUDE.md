@@ -50,6 +50,8 @@ When you finish, stop any Docker containers you started unless I or another sess
 * Prove each new test: break the code it covers, see its assertion fail, then restore the code and see it pass. If it passes while the code is broken, rewrite it.
 * Test what a user or caller can see. Take the expected value from what I asked for, not from what the code returned. Fake only what is outside the project.
 * Never delete, skip or loosen a test to make it pass. If what it checks changed on purpose, update it and tell me.
+* While working, run only the tests that cover the change. Run the full suite once, before pushing.
+* If a test the change did not touch fails, run it alone once. If it passes, push and name it as flaky in the PR. Hunting a flaky test is its own task, done only when I ask.
 
 # Authentication
 
