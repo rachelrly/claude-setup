@@ -69,3 +69,8 @@ When you finish, stop any Docker containers you started unless I or another sess
 # Terminal
 
 * Never add anything to the bottom of my terminal: no status line entries, no rows above the prompt, no toasts or pop-up notices. This applies to mods, plugins, hooks and settings. My own status line stays as I set it.
+
+# Structure
+* Each file has one job. Before adding code to a file, check it fits that job; if not, put it in a new file named for its job.
+* Never put HTML, CSS or browser JavaScript in server code. Markup goes in .html files, styles in .css, browser logic in its own modules.
+* "Smallest change" means the fewest lines changed, never code in the wrong file.
