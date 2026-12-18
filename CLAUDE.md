@@ -6,7 +6,7 @@
 * Be concise. Do not bury the conclusion.
 * Explain why something matters, not just what changed.
 * When reporting problems, state the problem, impact, and recommended action.
-* Do not dump implementation details unless they materially help understanding.
+* Explain every change or bug from the code's point of view: what the code did before, what it does now, and why that matters. Example: "The save handler rounded the total before writing it, so cents were lost. It now writes the total unrounded." Not: "Fixed an issue with how totals are saved."
 
 # PR Descriptions
 
