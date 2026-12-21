@@ -1,16 +1,21 @@
 ---
-description: Show what is running and what is ready for review in every project touched in the last 48 hours
+description: Show what is running and what is ready for review in every project touched in the last week that needs action
 allowed-tools: Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/triage-data.py" *)
 model: sonnet
 ---
 
-Below is every Claude Code session from the last 48 hours, grouped by project, with every open pull request in those projects whatever its age. Projects come oldest first, so the most recent project ends up at the bottom, next to the prompt.
+Below are the Claude Code sessions from the last week that are running or may need something from me, grouped by project, with every open pull request in those projects whatever its age. Projects come oldest first, so the most recent project ends up at the bottom, next to the prompt.
 
 !`python3 "${CLAUDE_PLUGIN_ROOT}/scripts/triage-data.py" "${CLAUDE_SESSION_ID}"`
 
 Turn it into a triage dashboard. Use only the data above; do not run tools. This reply is the dashboard only: no opening sentence, no closing line, and no BRANCH, FEATURE or outcome footer of your own.
 
 An item is one piece of work: a branch and its pull request. Use the branch named in the data, which comes from the session's own reply footer, not the folder's checked-out branch. One branch is one item, even when several sessions worked on it.
+
+If the data above was cut off (it says "Output too large"), reply only: INFO: /triage has too much data to read, so nothing is shown.
+If the data says no projects need action, reply only with that line, after INFO:.
+Leave out a project completely, name and count lines included, when it has no items to show.
+If the data has a left out line, end with it, after INFO:.
 
 For each project, in project order from the data, show:
 1. The project line, then the pull request count line and the agent count line, copied from the data.

@@ -10,7 +10,7 @@ Personal Claude Code setup.
 | `hooks/no-html-in-server-code.py` | `~/.claude/hooks/` | Blocks HTML tags, `<style>` blocks, `style=` attributes and `<script>` tags written into `.js`, `.mjs`, `.cjs`, `.ts` and `.py` files, and `<style>` blocks and `style=` attributes written into `.html` and `.htm` files. Turn it on in `~/.claude/settings.json` as shown below |
 | `hooks/no-state-set-in-effect.py` | `~/.claude/hooks/` | Blocks new React effects that set state as soon as they run, so a page never renders once wrong and then corrects itself. Turn it on in `~/.claude/settings.json` as shown below |
 | `plugins/reply-text-colors` | installed as a plugin | Text colors for the footer labels, and a blank line between action items |
-| `plugins/triage` | installed as a plugin | `/triage`: what is running and what is ready for review in every project touched in the last 48 hours, most recent project last |
+| `plugins/triage` | installed as a plugin | `/triage`: what is running and what is ready for review in every project touched in the last week that needs action, most recent project last |
 | `plugins/minimal-credit-mode` | installed as a plugin | Near the usage limit, Claude skips token-heavy extras and tells you what to check by hand. `/minimal-credit-mode on`, `off` or `auto` |
 
 ## What it looks like
