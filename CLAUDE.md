@@ -40,6 +40,9 @@ When you finish, stop any Docker containers you started unless I or another sess
 * Every modified line should have a direct reason tied to the task.
 * Do not refactor unrelated code.
 * Do not add speculative abstractions or configurability.
+* NEVER do work that will immediately need to be redone. Before building, check whether a change already planned or likely (a redesign, a new data model, a measurement still to come) would replace it. If it would, say so and stop: build only the part that survives, or wait.
+* Build exactly what was agreed. Describing extra behavior in a reply is not approval to build it.
+* Do not ask approval for small, obvious fixes inside the agreed work, such as renaming a file, fixing a name or moving a test. Just do them and say so.
 * A page shows the right thing on its first render. Never set state in an effect to correct what was just drawn, like a box that renders folded and then opens. Work it out while rendering, in the state's starting value, or in the event that causes it.
 * Verify changes before claiming they work.
 * Anything written only to check your own work (fake replies, stubs, test scripts, debug logs, test-only branches) stays out of the repo and out of PRs. Before committing, read the full diff and remove any line that only a check needed. A test that would catch the bug coming back is not one of these: commit it.
@@ -47,6 +50,7 @@ When you finish, stop any Docker containers you started unless I or another sess
 
 # Tests
 
+* Group tests by the part of the app they exercise (for example, one file for everything about expenses), never one file per bug or per case. Add a new file only for a genuinely separate area.
 * A change in behavior includes a test in the same PR. Docs, wording, styling and config need none. If the project has no tests set up, ask before adding a framework.
 * Prove each new test: break the code it covers, see its assertion fail, then restore the code and see it pass. If it passes while the code is broken, rewrite it.
 * Test what a user or caller can see. Take the expected value from what I asked for, not from what the code returned. Fake only what is outside the project.
