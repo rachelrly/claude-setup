@@ -6,7 +6,7 @@
 * Be concise. Do not bury the conclusion.
 * Explain why something matters, not just what changed.
 * When reporting problems, state the problem, impact, and recommended action.
-* Do not dump implementation details unless they materially help understanding.
+* Explain every change or bug from the code's point of view: what the code did before, what it does now, and why that matters. Example: "The save handler rounded the total before writing it, so cents were lost. It now writes the total unrounded." Not: "Fixed an issue with how totals are saved."
 
 # PR Descriptions
 
@@ -43,6 +43,7 @@ When you finish, stop any Docker containers you started unless I or another sess
 * NEVER do work that will immediately need to be redone. Before building, check whether a change already planned or likely (a redesign, a new data model, a measurement still to come) would replace it. If it would, say so and stop: build only the part that survives, or wait.
 * Build exactly what was agreed. Describing extra behavior in a reply is not approval to build it.
 * Do not ask approval for small, obvious fixes inside the agreed work, such as renaming a file, fixing a name or moving a test. Just do them and say so.
+* A page shows the right thing on its first render. Never set state in an effect to correct what was just drawn, like a box that renders folded and then opens. Work it out while rendering, in the state's starting value, or in the event that causes it.
 * Verify changes before claiming they work.
 * Anything written only to check your own work (fake replies, stubs, test scripts, debug logs, test-only branches) stays out of the repo and out of PRs. Before committing, read the full diff and remove any line that only a check needed. A test that would catch the bug coming back is not one of these: commit it.
 * If something is uncertain, say so rather than guessing.
@@ -53,6 +54,7 @@ When you finish, stop any Docker containers you started unless I or another sess
 * A change in behavior includes a test in the same PR. Docs, wording, styling and config need none. If the project has no tests set up, ask before adding a framework.
 * Prove each new test: break the code it covers, see its assertion fail, then restore the code and see it pass. If it passes while the code is broken, rewrite it.
 * Test what a user or caller can see. Take the expected value from what I asked for, not from what the code returned. Fake only what is outside the project.
+* Check the page as it renders. Never wait or click in a test for something that should already be on the page; if it is not there, fix the page.
 * Never delete, skip or loosen a test to make it pass. If what it checks changed on purpose, update it and tell me.
 * While working, run only the tests that cover the change. Run the full suite once, before pushing.
 * If a test the change did not touch fails, run it alone once. If it passes, push and name it as flaky in the PR. Hunting a flaky test is its own task, done only when I ask.
