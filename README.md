@@ -8,6 +8,7 @@ Personal Claude Code setup.
 | `skills/pr-description` | `~/.claude/skills/` | Short pull request descriptions: what changed, plus only what needs a person |
 | `output-styles/reply-formatting.md` | `~/.claude/output-styles/` | Reply layout: answer first, then the branch, feature, outcome, question, answer and "needs your attention" footer |
 | `hooks/no-html-in-server-code.py` | `~/.claude/hooks/` | Blocks HTML, CSS and browser script tags written into `.js`, `.mjs`, `.cjs`, `.ts` and `.py` files. Turn it on in `~/.claude/settings.json` as shown below |
+| `hooks/no-state-set-in-effect.py` | `~/.claude/hooks/` | Blocks new React effects that set state as soon as they run, so a page never renders once wrong and then corrects itself. Turn it on in `~/.claude/settings.json` as shown below |
 | `plugins/reply-text-colors` | installed as a plugin | Text colors for the footer labels, and a blank line between action items |
 | `plugins/triage` | installed as a plugin | `/triage`: what is running and what is ready for review in every project touched in the last 48 hours, most recent project last |
 | `plugins/minimal-credit-mode` | installed as a plugin | Near the usage limit, Claude skips token-heavy extras and tells you what to check by hand. `/minimal-credit-mode on`, `off` or `auto` |
@@ -46,7 +47,7 @@ claude plugin install minimal-credit-mode --marketplace rachelrly/claude-setup
 
 `/triage` needs `python3`, and `gh` signed in to show pull request states.
 
-## Turn on the server-code hook
+## Turn on the hooks
 
 Add this under `hooks` in `~/.claude/settings.json`:
 
@@ -54,7 +55,10 @@ Add this under `hooks` in `~/.claude/settings.json`:
 "PreToolUse": [
   {
     "matcher": "Edit|MultiEdit|Write",
-    "hooks": [{ "type": "command", "command": "~/.claude/hooks/no-html-in-server-code.py" }]
+    "hooks": [
+      { "type": "command", "command": "~/.claude/hooks/no-html-in-server-code.py" },
+      { "type": "command", "command": "~/.claude/hooks/no-state-set-in-effect.py" }
+    ]
   }
 ]
 ```
