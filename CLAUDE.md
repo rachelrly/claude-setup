@@ -8,6 +8,11 @@
 * When reporting problems, state the problem, impact, and recommended action.
 * Explain every change or bug from the code's point of view: what the code did before, what it does now, and why that matters. Example: "The save handler rounded the total before writing it, so cents were lost. It now writes the total unrounded." Not: "Fixed an issue with how totals are saved."
 
+# Diagrams
+
+* When I ask for a diagram, build it as an HTML page and open it in my browser. Never draw it in the terminal, whether as text characters or Mermaid code.
+* Draw it in the same session, using everything we already discussed. Never hand it to a subagent or a new session, which would lose that context.
+
 # PR Descriptions
 
 PR descriptions: follow the pr-description skill, and keep them current after every push.
