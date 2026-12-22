@@ -13,7 +13,7 @@ The script is `python3 "${CLAUDE_SKILL_DIR}/scripts/pr-comments.py"`. Always giv
 
 ## 1. List
 
-Run `pr-comments.py list <link>`. It prints every comment that has no answer yet, or that was edited or replied to since its answer. If nothing is waiting, say so and stop.
+Run `pr-comments.py list <link>`. It prints every comment that has no answer yet, or that was edited or replied to since its answer, even in a thread an accepted answer resolved. If nothing is waiting, say so and stop.
 
 ## 2. Decide
 
@@ -45,7 +45,7 @@ The script adds the decision label. Write one to three plain sentences:
 - discuss: the question, the options, and which one you recommend.
 - noted: why there is nothing to do.
 
-Do not resolve threads.
+The script resolves the thread of an accepted line comment after replying. GitHub cannot resolve general comments. Leave every other thread open.
 
 ## 5. Check
 

@@ -4,8 +4,9 @@
 pr-comments.py list <pr link>
 pr-comments.py answer <pr link> <id> <accepted|rejected|discuss|noted> <reason file>
 
-Each answer carries a hidden marker naming the comment it answers. That marker is
-the only record of what was handled, so any session on any machine can carry on.
+An accepted answer also resolves its thread. Each answer carries a hidden marker
+naming the comment it answers. That marker is the only record of what was handled,
+so any session on any machine can carry on.
 """
 import json
 import re
@@ -48,6 +49,12 @@ def is_answer(comment):
     return comment["viewerDidAuthor"] and MARKER.search(comment["body"])
 
 
+def closed_by_hand(thread):
+    """Resolved without an accepted answer. After one, a new reply must still be seen."""
+    accepted = any(is_answer(c) and c["body"].startswith(f"**{LABELS['accepted']}:**") for c in thread["comments"]["nodes"])
+    return thread["isResolved"] and not accepted
+
+
 def only_links_to_threads(comment):
     """The review bot's summary, when all it does is link to its own line comments."""
     bullets = re.findall(r"^\s*[-*] .*", comment["body"], re.M)
@@ -69,7 +76,7 @@ def waiting(owner, repo, number):
     for thread in threads:
         # PENDING is a review its author has not submitted yet.
         written = [c for c in thread["comments"]["nodes"] if not is_answer(c) and c["state"] != "PENDING"]
-        if written and not thread["isResolved"]:
+        if written and not closed_by_hand(thread):
             items.append((written[-1], thread))
     for comment in general:
         author = (comment["author"] or {}).get("login")
@@ -115,6 +122,10 @@ def answer(owner, repo, number, items, comment_id, decision, reason):
         path = f"repos/{owner}/{repo}/issues/{number}/comments"
         body = f"Answering {comment['url']}\n\n{body}"
     print(gh("api", path, "--method", "POST", "--input", "-", stdin=json.dumps({"body": body}))["html_url"])
+    if thread and decision == "accepted":
+        gh("api", "graphql", "-f", f"id={thread['id']}", "-f",
+           "query=mutation($id: ID!) { resolveReviewThread(input: {threadId: $id}) { thread { id } } }")
+        print("Thread resolved.")
 
 
 def main():
