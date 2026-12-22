@@ -12,13 +12,18 @@ LINK = "https://github.com/me/app/pull/7"
 FAKE_GH = f"""#!{sys.executable}
 import json, os, sys
 folder = os.path.dirname(os.path.abspath(__file__))
-if "graphql" in sys.argv:
+posted = os.path.join(folder, "posted.json")
+if any("resolveReviewThread" in a for a in sys.argv):
+    reply = json.load(open(posted))
+    json.dump({{**reply, "resolved": next(a[3:] for a in sys.argv if a.startswith("id="))}}, open(posted, "w"))
+    print("{{}}")
+elif "graphql" in sys.argv:
     data = json.load(open(os.path.join(folder, "github.json")))
     query = next(a for a in sys.argv if a.startswith("query="))
     name = next(n for n in data if n + "(first: 100, after" in query)
     print(json.dumps([{{"data": {{"repository": {{"pullRequest": {{name: {{"nodes": data[name]}}}}}}}}}}]))
 else:
-    json.dump({{"path": sys.argv[2], **json.load(sys.stdin)}}, open(os.path.join(folder, "posted.json"), "w"))
+    json.dump({{"path": sys.argv[2], **json.load(sys.stdin)}}, open(posted, "w"))
     print(json.dumps({{"html_url": "https://github.com/posted"}}))
 """
 
@@ -90,6 +95,12 @@ class Waiting(unittest.TestCase):
                                      thread(comment("c2", "Draft", state="PENDING"))],
                             reviews=[comment("c3", "Draft", state="PENDING")])
 
+    def test_a_reply_after_an_accepted_answer_waits_even_though_it_was_resolved(self):
+        accepted = comment("c90", "**Accepted:** fixed.\n\n<!-- answer-comments: c1 -->", at="2026-01-02", mine=True)
+        self.assert_waiting(threads=[thread(comment("c1", "Bug"), accepted, resolved=True)])
+        self.assert_waiting("c2", threads=[thread(comment("c1", "Bug"), accepted, comment("c2", "Still broken"),
+                                                  resolved=True)])
+
     def test_review_summary_is_skipped_only_when_it_just_links_to_line_comments(self):
         links = f"<!-- llm-review -->\n**LLM review**\n\n- [Bug]({LINK}#discussion_r1)"
         self.assert_waiting("c2", comments=[comment("c1", links), comment("c2", links + "\n- Delete `scratch.js`")])
@@ -100,6 +111,11 @@ class Answer(unittest.TestCase):
         _, posted = run("answer", "c1", "rejected", threads=[thread(comment("c1", "Bug"))])
         self.assertEqual(posted["path"], "repos/me/app/pulls/7/comments/1/replies")
         self.assertIn("**Rejected:** Because.", posted["body"])
+
+    def test_only_an_accepted_answer_resolves_its_thread(self):
+        for decision, resolved in (("accepted", "t1"), ("rejected", None), ("discuss", None), ("noted", None)):
+            _, posted = run("answer", "c1", decision, threads=[thread(comment("c1", "Bug"))])
+            self.assertEqual(posted.get("resolved"), resolved, decision)
 
     def test_general_comment_gets_an_answer_that_links_to_it(self):
         _, posted = run("answer", "c2", "discuss", comments=[comment("c2", "Rename this")])
