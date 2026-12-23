@@ -5,7 +5,7 @@ Personal Claude Code setup.
 | File | Goes in | What it does |
 | --- | --- | --- |
 | `CLAUDE.md` | `~/.claude/CLAUDE.md` | Working rules for every project |
-| `skills/pr-description` | `~/.claude/skills/` | Short pull request descriptions: what changed, plus only what needs a person |
+| `skills/pr-description` | `~/.claude/skills/` | Pull request descriptions: what changed in the code and why, data model and security changes, screenshots of frontend changes, and what needs a person |
 | `skills/answer-comments` | `~/.claude/skills/` | `/answer-comments`: goes through every comment on a pull request, from a bot or a person, and replies on GitHub with a decision (accepted, rejected, needs discussion or no action needed) and the reason. Accepted line comments are fixed and resolved. Add a pull request number or link, or leave it blank for the current branch. Needs `python3`, and `gh` signed in |
 | `output-styles/reply-formatting.md` | `~/.claude/output-styles/` | Reply layout: answer first, then the branch, feature, outcome, question, answer and "needs your attention" footer |
 | `hooks/no-html-in-server-code.py` | `~/.claude/hooks/` | Blocks HTML tags, `<style>` blocks, `style=` attributes and `<script>` tags written into `.js`, `.mjs`, `.cjs`, `.ts` and `.py` files, and `<style>` blocks and `style=` attributes written into `.html` and `.htm` files. Turn it on in `~/.claude/settings.json` as shown below |
